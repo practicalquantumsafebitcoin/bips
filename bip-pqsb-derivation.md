@@ -1,7 +1,7 @@
 ```
   BIP: ?
   Layer: Applications
-  Title: Deterministic Recovery of PQSB Vault Scripts
+  Title: Deterministic Derivation of PQSB Vault Scripts
   Authors: Matthew Black
   Status: Draft
   Type: Specification
@@ -13,8 +13,9 @@ _Unnumbered working draft._
 
 ## Abstract
 
-This proposal specifies how a wallet with seed bytes, a network, a profile identifier and an index
-can reconstruct the secrets and funding script of a Practical Quantum Safe Bitcoin (PQSB) vault.
+This proposal specifies how a wallet derives the secrets and funding script of a Practical Quantum
+Safe Bitcoin (PQSB) vault from seed bytes, a network, a profile identifier and an index. A wallet
+uses the same procedure to create a vault and to recover it later, possibly in another wallet.
 It covers the bare `legacy-124` and SegWit v0 P2WSH `tags-80` profiles. It changes no Bitcoin validation or relay rules.
 
 ## Motivation
@@ -24,8 +25,10 @@ output template. A PQSB script also commits to an ordered collection of one-time
 implementations that choose valid secrets in different orders will scan for different outputs.
 Even using the same upstream lock name can select a different script after an implementation update.
 
-A recovery tool needs a reproducible mapping from backup material to the exact bytes on chain.
-This proposal makes that mapping testable without a wallet vendor's account, service or signing device.
+Wallets that create vaults with a shared, reproducible mapping from backup material to the exact
+bytes on chain can recover each other's vaults. The main use case is recovery: restoring from a seed
+when the wallet that created the vault is unavailable. This proposal makes that mapping testable
+without a wallet vendor's account, service or signing device.
 
 ## Specification
 
