@@ -109,6 +109,17 @@ occurred. A wallet unable to establish release history MUST NOT authorize a fres
 strength of this procedure. Preserve conflicting records and surface additional deposits separately.
 This proposal makes no security-level, audit, relay or spendability guarantee.
 
+## Reference Implementation
+
+[pqsb-recover v0.2.0](https://github.com/LygosLabs/pqsb-recover/tree/f0fe7dc6e735afee1ce9d7040aff47ee52bbd6e4)
+is an independent Rust implementation under the MIT license. Its
+[derivation module](https://github.com/LygosLabs/pqsb-recover/blob/f0fe7dc6e735afee1ce9d7040aff47ee52bbd6e4/crates/lygos-qsb/src/derive.rs)
+implements Appendix A, and its
+[vector tests](https://github.com/LygosLabs/pqsb-recover/blob/f0fe7dc6e735afee1ce9d7040aff47ee52bbd6e4/crates/lygos-qsb/tests/vectors.rs)
+reproduce the worked examples above, including the intermediate values and complete funding scripts.
+The tool also recognizes vault kinds outside the two profiles defined here. This proposal does
+not specify those kinds. The implementation has not been audited.
+
 ## Appendix A. From seed to vault secrets
 
 Given the same seed bytes, network, profile and index, implementations MUST reproduce the same ordered
